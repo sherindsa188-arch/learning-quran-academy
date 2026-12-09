@@ -1,0 +1,579 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Learning of Quran Academy</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f3f6f4;
+    color: #24352c;
+}
+
+header {
+    background: #075b42;
+    color: white;
+    padding: 22px;
+}
+
+header h1 {
+    font-size: 23px;
+}
+
+header p {
+    margin-top: 7px;
+    color: #d4eee1;
+}
+
+.container {
+    display: flex;
+    min-height: 90vh;
+}
+
+.sidebar {
+    width: 230px;
+    background: #103f32;
+    padding: 20px 12px;
+}
+
+.sidebar button {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 8px;
+    background: transparent;
+    color: white;
+    border: none;
+    text-align: left;
+    cursor: pointer;
+    border-radius: 7px;
+    font-size: 15px;
+}
+
+.sidebar button:hover,
+.sidebar button.active {
+    background: #16805c;
+}
+
+main {
+    flex: 1;
+    padding: 28px;
+    min-width: 0;
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+h2 {
+    margin-bottom: 20px;
+    color: #075b42;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.card {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 2px 9px #00000010;
+}
+
+.card p {
+    color: #64746b;
+    margin-bottom: 12px;
+}
+
+.card h3 {
+    font-size: 28px;
+    color: #08734f;
+}
+
+.panel {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    overflow-x: auto;
+}
+
+input, select {
+    padding: 11px;
+    border: 1px solid #ccd8d0;
+    border-radius: 6px;
+    margin: 5px;
+    max-width: 100%;
+}
+
+.action {
+    background: #08734f;
+    color: white;
+    padding: 11px 17px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin: 5px;
+}
+
+.action:hover {
+    background: #075b42;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    min-width: 450px;
+}
+
+th, td {
+    padding: 13px;
+    border-bottom: 1px solid #e5ebe7;
+    text-align: left;
+}
+
+th {
+    background: #eaf4ee;
+    color: #075b42;
+}
+
+.empty {
+    color: #777;
+    padding: 15px;
+}
+
+@media(max-width:650px) {
+    .container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        display: flex;
+        overflow-x: auto;
+    }
+
+    .sidebar button {
+        min-width: 125px;
+    }
+
+    main {
+        padding: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Learning of Quran Academy</h1>
+    <p>Teacher Management Portal</p>
+</header>
+
+<div class="container">
+
+<nav class="sidebar">
+    <button class="active" onclick="showPage('dashboard',this)">Dashboard</button>
+    <button onclick="showPage('students',this)">Student Details</button>
+    <button onclick="showPage('attendance',this)">Daily Attendance</button>
+    <button onclick="showPage('monthly',this)">Monthly Attendance</button>
+    <button onclick="showPage('marks',this)">Marks Entry</button>
+</nav>
+
+<main>
+
+<section id="dashboard" class="page active">
+    <h2>Teacher Dashboard</h2>
+
+    <div class="cards">
+        <div class="card">
+            <p>Total Students</p>
+            <h3 id="total">0</h3>
+        </div>
+
+        <div class="card">
+            <p>Today's Present</p>
+            <h3 id="present">0</h3>
+        </div>
+
+        <div class="card">
+            <p>Today's Absent</p>
+            <h3 id="absent">0</h3>
+        </div>
+
+        <div class="card">
+            <p>Total Marks Entries</p>
+            <h3 id="markCount">0</h3>
+        </div>
+    </div>
+
+    <div class="panel">
+        <h3>Welcome, Teacher!</h3>
+        <p style="margin-top:12px">
+            Manage your assigned students, attendance and examination marks here.
+        </p>
+    </div>
+</section>
+
+<section id="students" class="page">
+    <h2>Student Details</h2>
+
+    <div class="panel">
+        <h3>Add New Student</h3>
+
+        <input id="studentName" placeholder="Student Name">
+        <input id="fatherName" placeholder="Father Name">
+        <input id="studentClass" placeholder="Class / Batch">
+
+        <button class="action" onclick="addStudent()">Add Student</button>
+    </div>
+
+    <div class="panel">
+        <h3>Student List</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Student Name</th>
+                    <th>Father Name</th>
+                    <th>Class</th>
+                </tr>
+            </thead>
+            <tbody id="studentTable"></tbody>
+        </table>
+    </div>
+</section>
+
+<section id="attendance" class="page">
+    <h2>Daily Attendance</h2>
+
+    <div class="panel">
+        <label>Select Date:</label>
+        <input type="date" id="attendanceDate">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Student</th>
+                    <th>Attendance</th>
+                </tr>
+            </thead>
+            <tbody id="attendanceTable"></tbody>
+        </table>
+
+        <button class="action" onclick="saveAttendance()">Save Attendance</button>
+    </div>
+</section>
+
+<section id="monthly" class="page">
+    <h2>Monthly Attendance Report</h2>
+
+    <div class="panel">
+        <label>Select Month:</label>
+        <input type="month" id="monthPicker">
+
+        <button class="action" onclick="showMonthly()">View Report</button>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Student</th>
+                    <th>Present</th>
+                    <th>Absent</th>
+                    <th>Leave</th>
+                </tr>
+            </thead>
+            <tbody id="monthlyTable"></tbody>
+        </table>
+    </div>
+</section>
+
+<section id="marks" class="page">
+    <h2>Examination Marks</h2>
+
+    <div class="panel">
+        <select id="markStudent"></select>
+
+        <select id="subject">
+            <option>Noorani Qaida</option>
+            <option>Quran Reading</option>
+            <option>Surah Memorization</option>
+            <option>Tajweed</option>
+            <option>Dua</option>
+            <option>Islamic Studies</option>
+            <option>Akhlaaq</option>
+        </select>
+
+        <input type="number" id="markValue" placeholder="Enter Marks" min="0" max="100">
+
+        <button class="action" onclick="saveMarks()">Save Marks</button>
+    </div>
+
+    <div class="panel">
+        <h3>Marks Report</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Student</th>
+                    <th>Subject</th>
+                    <th>Marks</th>
+                </tr>
+            </thead>
+            <tbody id="marksTable"></tbody>
+        </table>
+    </div>
+</section>
+
+</main>
+</div>
+
+<script>
+let students = JSON.parse(localStorage.getItem("students")) || [];
+let attendance = JSON.parse(localStorage.getItem("attendance")) || {};
+let marks = JSON.parse(localStorage.getItem("marks")) || [];
+
+function saveData() {
+    localStorage.setItem("students", JSON.stringify(students));
+    localStorage.setItem("attendance", JSON.stringify(attendance));
+    localStorage.setItem("marks", JSON.stringify(marks));
+}
+
+function showPage(page, button) {
+    document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+    document.getElementById(page).classList.add("active");
+
+    document.querySelectorAll(".sidebar button").forEach(b => b.classList.remove("active"));
+    button.classList.add("active");
+
+    renderAll();
+}
+
+function addStudent() {
+    const name = document.getElementById("studentName").value.trim();
+    const father = document.getElementById("fatherName").value.trim();
+    const studentClass = document.getElementById("studentClass").value.trim();
+
+    if (!name || !father || !studentClass) {
+        alert("Please fill all student details.");
+        return;
+    }
+
+    students.push({
+        id: Date.now(),
+        name,
+        father,
+        studentClass
+    });
+
+    saveData();
+
+    document.getElementById("studentName").value = "";
+    document.getElementById("fatherName").value = "";
+    document.getElementById("studentClass").value = "";
+
+    renderAll();
+    alert("Student added successfully!");
+}
+
+function renderStudents() {
+    const table = document.getElementById("studentTable");
+    const options = document.getElementById("markStudent");
+
+    table.innerHTML = "";
+    options.innerHTML = "";
+
+    students.forEach(s => {
+        table.innerHTML += `
+            <tr>
+                <td>${s.id}</td>
+                <td>${escapeHTML(s.name)}</td>
+                <td>${escapeHTML(s.father)}</td>
+                <td>${escapeHTML(s.studentClass)}</td>
+            </tr>`;
+
+        options.innerHTML += `<option value="${s.id}">${escapeHTML(s.name)}</option>`;
+    });
+
+    if (!students.length) {
+        table.innerHTML = '<tr><td colspan="4">No students added yet.</td></tr>';
+        options.innerHTML = '<option value="">Add students first</option>';
+    }
+}
+
+function renderAttendance() {
+    const date = document.getElementById("attendanceDate").value;
+    const table = document.getElementById("attendanceTable");
+
+    table.innerHTML = "";
+
+    students.forEach(s => {
+        const status = attendance[date]?.[s.id] || "Present";
+
+        table.innerHTML += `
+            <tr>
+                <td>${escapeHTML(s.name)}</td>
+                <td>
+                    <select class="attendanceStatus" data-id="${s.id}">
+                        <option ${status==="Present"?"selected":""}>Present</option>
+                        <option ${status==="Absent"?"selected":""}>Absent</option>
+                        <option ${status==="Leave"?"selected":""}>Leave</option>
+                    </select>
+                </td>
+            </tr>`;
+    });
+
+    if (!students.length) {
+        table.innerHTML = '<tr><td colspan="2">Add students first.</td></tr>';
+    }
+}
+
+function saveAttendance() {
+    const date = document.getElementById("attendanceDate").value;
+
+    if (!date) {
+        alert("Select a date first.");
+        return;
+    }
+
+    attendance[date] = {};
+
+    document.querySelectorAll(".attendanceStatus").forEach(input => {
+        attendance[date][input.dataset.id] = input.value;
+    });
+
+    saveData();
+    renderAll();
+    alert("Attendance saved!");
+}
+
+function showMonthly() {
+    const month = document.getElementById("monthPicker").value;
+    const table = document.getElementById("monthlyTable");
+
+    if (!month) {
+        alert("Select a month first.");
+        return;
+    }
+
+    table.innerHTML = "";
+
+    students.forEach(s => {
+        let present = 0, absent = 0, leave = 0;
+
+        Object.entries(attendance).forEach(([date, records]) => {
+            if (date.startsWith(month) && records[s.id]) {
+                if (records[s.id] === "Present") present++;
+                if (records[s.id] === "Absent") absent++;
+                if (records[s.id] === "Leave") leave++;
+            }
+        });
+
+        table.innerHTML += `
+            <tr>
+                <td>${escapeHTML(s.name)}</td>
+                <td>${present}</td>
+                <td>${absent}</td>
+                <td>${leave}</td>
+            </tr>`;
+    });
+}
+
+function saveMarks() {
+    const id = Number(document.getElementById("markStudent").value);
+    const subject = document.getElementById("subject").value;
+    const value = document.getElementById("markValue").value;
+
+    if (!id || value === "" || Number(value) < 0 || Number(value) > 100) {
+        alert("Select a student and enter marks between 0 and 100.");
+        return;
+    }
+
+    const student = students.find(s => s.id === id);
+
+    marks.push({
+        name: student.name,
+        subject,
+        value: Number(value)
+    });
+
+    saveData();
+    document.getElementById("markValue").value = "";
+    renderAll();
+    alert("Marks saved!");
+}
+
+function renderMarks() {
+    const table = document.getElementById("marksTable");
+    table.innerHTML = "";
+
+    marks.forEach(m => {
+        table.innerHTML += `
+            <tr>
+                <td>${escapeHTML(m.name)}</td>
+                <td>${escapeHTML(m.subject)}</td>
+                <td>${m.value}/100</td>
+            </tr>`;
+    });
+
+    if (!marks.length) {
+        table.innerHTML = '<tr><td colspan="3">No marks entered yet.</td></tr>';
+    }
+}
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, c => ({
+        "&":"&amp;", "<":"&lt;", ">":"&gt;",
+        '"':"&quot;", "'":"&#39;"
+    })[c]);
+}
+
+function renderAll() {
+    renderStudents();
+    renderAttendance();
+    renderMarks();
+
+    document.getElementById("total").textContent = students.length;
+
+    const date = document.getElementById("attendanceDate").value;
+    const records = attendance[date] || {};
+
+    document.getElementById("present").textContent =
+        Object.values(records).filter(v => v === "Present").length;
+
+    document.getElementById("absent").textContent =
+        Object.values(records).filter(v => v === "Absent").length;
+
+    document.getElementById("markCount").textContent = marks.length;
+}
+
+document.getElementById("attendanceDate").value =
+    new Date().toLocaleDateString("en-CA");
+
+document.getElementById("monthPicker").value =
+    new Date().toLocaleDateString("en-CA").slice(0,7);
+
+renderAll();
+</script>
+
+</body>
+</html>

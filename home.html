@@ -1,0 +1,676 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Learning of Quran Academy</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f8f9f5;
+  color: #26372c;
+}
+
+header {
+  background: #103e2c;
+  color: white;
+  padding: 18px 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.logo {
+  font-size: 21px;
+  font-weight: bold;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+nav a:hover {
+  color: #e7c56e;
+}
+
+.lang-btn, .main-btn {
+  background: #d7b45b;
+  border: none;
+  padding: 11px 20px;
+  border-radius: 5px;
+  color: #173c2b;
+  cursor: pointer;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.hero {
+  min-height: 570px;
+  background:
+    linear-gradient(#092d22c9,#092d22c9),
+    url("https://images.unsplash.com/photo-1609599006353-e629aaabfeae?auto=format&fit=crop&w=1600&q=85");
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+  padding: 60px 20px;
+}
+
+.hero-content {
+  max-width: 850px;
+}
+
+.hero h1 {
+  font-size: 45px;
+  margin-bottom: 20px;
+  line-height: 1.3;
+}
+
+.hero p {
+  font-size: 19px;
+  margin-bottom: 28px;
+  line-height: 1.8;
+}
+
+.hero .welcome {
+  color: #e7c56e;
+  letter-spacing: 3px;
+  margin-bottom: 15px;
+  font-size: 15px;
+}
+
+section {
+  padding: 75px 7%;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 32px;
+  color: #14563a;
+  margin-bottom: 18px;
+}
+
+.section-subtitle {
+  text-align: center;
+  max-width: 750px;
+  margin: 0 auto 40px;
+  line-height: 1.8;
+  color: #68736a;
+}
+
+.about {
+  text-align: center;
+  max-width: 850px;
+  margin: auto;
+  line-height: 2;
+  font-size: 17px;
+}
+
+.courses {
+  background: #edf3eb;
+}
+
+.course-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
+  gap: 25px;
+}
+
+.course-card {
+  background: white;
+  padding: 28px 22px;
+  border-radius: 12px;
+  border-top: 4px solid #d7b45b;
+  box-shadow: 0 4px 15px #0000000c;
+  transition: 0.3s;
+}
+
+.course-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 10px 25px #00000017;
+}
+
+.course-card .number {
+  color: #c29b3c;
+  font-size: 25px;
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+.course-card h3 {
+  color: #14563a;
+  font-size: 19px;
+  line-height: 1.5;
+  margin-bottom: 13px;
+}
+
+.course-card p {
+  line-height: 1.8;
+  color: #59645b;
+}
+
+.duration {
+  display: inline-block;
+  margin-top: 15px;
+  background: #eaf2e9;
+  padding: 7px 13px;
+  border-radius: 20px;
+  color: #14563a;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.facilities {
+  background: white;
+}
+
+.facility-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
+  gap: 20px;
+  text-align: center;
+}
+
+.facility {
+  padding: 30px 15px;
+  background: #f2f6ef;
+  border-radius: 10px;
+}
+
+.facility h3 {
+  color: #14563a;
+  margin: 12px 0;
+}
+
+.contact {
+  text-align: center;
+  background: #edf3eb;
+}
+
+.contact p {
+  margin: 15px;
+  line-height: 1.8;
+}
+
+footer {
+  background: #103e2c;
+  color: white;
+  text-align: center;
+  padding: 30px 15px;
+  line-height: 2;
+}
+
+@media(max-width:650px) {
+  header {
+    justify-content: center;
+    text-align: center;
+  }
+
+  nav {
+    justify-content: center;
+  }
+
+  .hero {
+    min-height: 480px;
+  }
+
+  .hero h1 {
+    font-size: 30px;
+  }
+
+  .section-title {
+    font-size: 26px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">☪ Learning of Quran Academy</div>
+
+  <nav>
+    <a href="#home" data-en="Home" data-ta="முகப்பு">Home</a>
+    <a href="#about" data-en="About Us" data-ta="எங்களைப் பற்றி">About Us</a>
+    <a href="#courses" data-en="Courses" data-ta="பாடப்பிரிவுகள்">Courses</a>
+    <a href="#facilities" data-en="Facilities" data-ta="சிறப்பம்சங்கள்">Facilities</a>
+    <a href="#contact" data-en="Contact" data-ta="தொடர்பு">Contact</a>
+  </nav>
+
+  <button class="lang-btn" onclick="changeLanguage()" id="langBtn">
+    தமிழ்
+  </button>
+</header>
+
+<!-- WELCOME PAGE -->
+
+<div class="hero" id="home">
+  <div class="hero-content">
+
+    <p class="welcome"
+       data-en="WELCOME TO OUR ACADEMY"
+       data-ta="எங்கள் அகாடமிக்கு வரவேற்கிறோம்">
+       WELCOME TO OUR ACADEMY
+    </p>
+
+    <h1 data-en="Learning of Quran Academy"
+        data-ta="லேர்னிங் ஆஃப் குர்ஆன் அகாடமி">
+        Learning of Quran Academy
+    </h1>
+
+    <p data-en="A Journey Towards Quranic Knowledge, Islamic Values and Spiritual Growth."
+       data-ta="குர்ஆன் அறிவு, இஸ்லாமிய நற்பண்புகள் மற்றும் ஆன்மீக வளர்ச்சியை நோக்கிய பயணம்.">
+       A Journey Towards Quranic Knowledge, Islamic Values and Spiritual Growth.
+    </p>
+
+    <a href="#courses" class="main-btn"
+       data-en="Explore Our Courses"
+       data-ta="எங்கள் பாடப்பிரிவுகளைப் பாருங்கள்">
+       Explore Our Courses
+    </a>
+
+  </div>
+</div>
+
+<!-- ABOUT -->
+
+<section id="about">
+
+  <h2 class="section-title"
+      data-en="About Our Academy"
+      data-ta="எங்கள் அகாடமியைப் பற்றி">
+      About Our Academy
+  </h2>
+
+  <p class="section-subtitle"
+     data-en="Knowledge • Guidance • Character"
+     data-ta="அறிவு • வழிகாட்டுதல் • நற்பண்பு">
+     Knowledge • Guidance • Character
+  </p>
+
+  <div class="about">
+    <p data-en="Learning of Quran Academy is dedicated to providing quality Quranic and Islamic education through online and offline learning programs. We offer various courses for elders, adults and students, helping learners strengthen their Quranic knowledge, improve recitation and understand Islamic values."
+       data-ta="லேர்னிங் ஆஃப் குர்ஆன் அகாடமி ஆன்லைன் மற்றும் நேரடி வகுப்புகள் மூலம் தரமான குர்ஆன் மற்றும் இஸ்லாமியக் கல்வியை வழங்குவதற்காக அர்ப்பணிக்கப்பட்டுள்ளது. பெரியவர்கள், வயது வந்தோர் மற்றும் மாணவர்களுக்குப் பல்வேறு பாடப்பிரிவுகளை வழங்கி, குர்ஆன் அறிவு, ஓதுதல் திறன் மற்றும் இஸ்லாமிய நற்பண்புகளை வளர்க்க உதவுகிறோம்.">
+       Learning of Quran Academy is dedicated to providing quality Quranic and Islamic education through online and offline learning programs.
+    </p>
+  </div>
+
+</section>
+
+<!-- COURSES -->
+
+<section class="courses" id="courses">
+
+  <h2 class="section-title"
+      data-en="Our Courses & Programs"
+      data-ta="எங்கள் பாடப்பிரிவுகள் மற்றும் பயிற்சிகள்">
+      Our Courses & Programs
+  </h2>
+
+  <p class="section-subtitle"
+     data-en="Explore our Islamic educational programs and choose the learning journey that suits you."
+     data-ta="உங்களுக்குப் பொருத்தமான இஸ்லாமியக் கல்விப் பாடப்பிரிவுகளைத் தேர்ந்தெடுத்து கற்றுக்கொள்ளுங்கள்.">
+     Explore our Islamic educational programs and choose the learning journey that suits you.
+  </p>
+
+  <div class="course-grid">
+
+    <div class="course-card">
+      <div class="number">01</div>
+      <h3>Basic Tajweed Class – Elders & Adults</h3>
+      <p data-en="Learn basic Tajweed rules and improve Quran recitation with correct pronunciation."
+         data-ta="அடிப்படை தஜ்வீத் விதிகளைக் கற்று, சரியான உச்சரிப்புடன் குர்ஆன் ஓதுதலை மேம்படுத்துங்கள்.">
+         Learn basic Tajweed rules and improve Quran recitation with correct pronunciation.
+      </p>
+
+
+
+    </div>
+
+    <div class="course-card">
+      <div class="number">02</div>
+      <h3>Junior Ulama Class</h3>
+      <p data-en="Develop Islamic knowledge and a deeper understanding of Islamic teachings."
+         data-ta="இஸ்லாமிய அறிவையும் இஸ்லாமிய போதனைகள் பற்றிய ஆழமான புரிதலையும் வளர்த்துக் கொள்ளுங்கள்.">
+         Develop Islamic knowledge and a deeper understanding of Islamic teachings.
+      </p>
+
+
+    </div>
+
+    <div class="course-card">
+      <div class="number">03</div>
+      <h3>One-Year Muaalima Course</h3>
+      <p data-en="A structured Islamic education program for aspiring female Islamic teachers."
+         data-ta="இஸ்லாமிய ஆசிரியைகளாக விரும்பும் பெண்களுக்கான சிறப்புப் பாடநெறி.">
+         A structured Islamic education program for aspiring female Islamic teachers.
+      </p>
+
+
+      <span class="duration">Duration: 1 Year</span>
+
+<
+
+    </div>
+
+    <div class="course-card">
+      <div class="number">04</div>
+      <h3>Hifzul Quran Halqa – 30th Juz & Full Quran</h3>
+      <p data-en="Memorize the 30th Juz or the complete Holy Quran with regular revision."
+         data-ta="தொடர்ச்சியான மீள்பயிற்சியுடன் 30-வது ஜுஸ் அல்லது முழு குர்ஆனையும் மனனம் செய்யுங்கள்.">
+         Memorize the 30th Juz or the complete Holy Quran with regular revision.
+      </p>
+
+
+
+    </div>
+
+    <div class="course-card">
+      <div class="number">05</div>
+      <h3>Diploma in Muslimah Family Life & Tarbiyah</h3>
+      <p data-en="Learn Islamic family values, responsibilities and Tarbiyah."
+         data-ta="இஸ்லாமிய குடும்ப வாழ்க்கை, பொறுப்புகள் மற்றும் தர்பியா பற்றிக் கற்றுக்கொள்ளுங்கள்.">
+         Learn Islamic family values, responsibilities and Tarbiyah.
+      </p>
+      <span class="duration">Duration: 6 Months</span>
+
+
+
+    </div>
+
+    <div class="course-card">
+      <div class="number">06</div>
+      <h3>Tafseer Course</h3>
+      <p data-en="Understand the meanings and explanations of the Holy Quran."
+         data-ta="திருக்குர்ஆனின் பொருள் மற்றும் விளக்கங்களைப் புரிந்துகொள்ளுங்கள்.">
+         Understand the meanings and explanations of the Holy Quran.
+      </p>
+      <span class="duration">Duration: 1 Year</span>
+
+
+
+    </div>
+
+    <div class="course-card">
+      <div class="number">07</div>
+      <h3>Diploma in Ilm-ut-Tajweed & Tilawah Correction Course</h3>
+      <p data-en="Study Tajweed deeply and improve Quran recitation through correction and practice."
+         data-ta="தஜ்வீத் அறிவை ஆழமாகக் கற்று, திருத்தம் மற்றும் பயிற்சி மூலம் குர்ஆன் ஓதுதலை மேம்படுத்துங்கள்.">
+         Study Tajweed deeply and improve Quran recitation through correction and practice.
+      </p>
+      <span class="duration">Duration: 1 Year</span>
+
+
+
+    </div>
+
+    <div class="course-card">
+      <div class="number">08</div>
+      <h3>Special Ramadhan Classes</h3>
+      <p data-en="Special Islamic learning sessions during the blessed month of Ramadhan."
+         data-ta="புனித ரமலான் மாதத்தில் சிறப்பு இஸ்லாமியக் கல்வி வகுப்புகள்.">
+         Special Islamic learning sessions during the blessed month of Ramadhan.
+      </p>
+      <span class="duration">Duration: 1 Month</span>
+
+
+
+    </div>
+
+  </div>
+</section>
+
+<!-- FACILITIES -->
+
+<section class="facilities" id="facilities">
+
+  <h2 class="section-title"
+      data-en="Why Choose Our Academy?"
+      data-ta="எங்கள் அகாடமியை ஏன் தேர்ந்தெடுக்க வேண்டும்?">
+      Why Choose Our Academy?
+  </h2>
+
+  <p class="section-subtitle"
+     data-en="Learn with guidance and grow with knowledge."
+     data-ta="வழிகாட்டுதலுடன் கற்று, அறிவுடன் வளருங்கள்.">
+      Learn with guidance and grow with knowledge.
+  </p>
+
+  <div class="facility-grid">
+
+    <div class="facility">
+      <h3>🌐 Online Classes</h3>
+      <p data-en="Learn from anywhere."
+         data-ta="எங்கிருந்தும் கற்றுக்கொள்ளலாம்.">
+         Learn from anywhere.
+      </p>
+    </div>
+
+    <div class="facility">
+      <h3>🏫 Offline Classes</h3>
+      <p data-en="Direct learning sessions."
+         data-ta="நேரடி வகுப்புகள்.">
+         Direct learning sessions.
+      </p>
+    </div>
+
+    <div class="facility">
+      <h3>👩‍🏫 Teacher Guidance</h3>
+      <p data-en="Learn with proper guidance."
+         data-ta="சரியான ஆசிரியர் வழிகாட்டுதலுடன் கற்கலாம்.">
+         Learn with proper guidance.
+      </p>
+    </div>
+
+    <div class="facility">
+      <h3>📖 Regular Practice</h3>
+      <p data-en="Improve through regular learning."
+         data-ta="தொடர்ச்சியான பயிற்சி மூலம் முன்னேறலாம்.">
+         Improve through regular learning.
+      </p>
+    </div>
+
+  </div>
+
+<!-- AVAILABLE CLASSES SECTION -->
+<section id="available-classes" class="classes-section">
+    <h2>Our Available Classes</h2>
+    <p>Learn Quran at every stage of life</p>
+
+    <div class="class-container">
+
+        <div class="class-card">
+            <h3>🌸 Children's Class</h3>
+            <p>Quran Reading, Noorani Qaidha,
+            Surah Memorization and Islamic Studies.</p>
+        </div>
+
+        <div class="class-card">
+            <h3>📖 Adult Class</h3>
+            <p>Quran Reading, Tajweed,
+            Tilawah Correction and Islamic Learning.</p>
+        </div>
+
+        <div class="class-card">
+            <h3>🌿 Elders Class</h3>
+            <p>Quran Learning, Tajweed,
+            Dua and Islamic Studies.</p>
+        </div>
+
+    </div>
+</section>
+
+</section>
+
+
+<footer>
+  <h3>☪ Learning of Quran Academy</h3>
+  <p>Online & Offline Madrasa</p>
+  <p>Knowledge • Guidance • Character</p>
+  <p>© 2026 Learning of Quran Academy. All Rights Reserved.</p>
+</footer>
+
+<script>
+
+let language = "en";
+
+function changeLanguage() {
+
+  language = language === "en" ? "ta" : "en";
+
+  document.querySelectorAll("[data-en]").forEach(element => {
+    element.textContent = element.getAttribute("data-" + language);
+  });
+
+  document.getElementById("langBtn").textContent =
+    language === "en" ? "தமிழ்" : "English";
+
+}
+
+</script>
+
+</body>
+</html>
+
+<section id="available-classes">
+
+<h2 class="section-title"
+    data-en="Classes Available For Everyone"
+    data-ta="அனைவருக்குமான வகுப்புகள்">
+    Classes Available For Everyone
+</h2>
+
+<p class="section-subtitle"
+   data-en="Islamic learning opportunities for every age group."
+   data-ta="அனைத்து வயதினருக்கும் இஸ்லாமியக் கல்வி வாய்ப்புகள்.">
+   Islamic learning opportunities for every age group.
+</p>
+
+<div class="course-grid">
+
+  <div class="course-card">
+    <div class="number">01</div>
+    <h3 data-en="Children's Classes"
+        data-ta="குழந்தைகளுக்கான வகுப்புகள்">
+        Children's Classes
+    </h3>
+    <p data-en="A joyful learning environment to develop Quran reading and Islamic knowledge."
+       data-ta="குர்ஆன் வாசிப்பு மற்றும் இஸ்லாமிய அறிவை வளர்க்கும் மகிழ்ச்சியான கற்றல் சூழல்.">
+       A joyful learning environment to develop Quran reading and Islamic knowledge.
+    </p>
+  </div>
+
+  <div class="course-card">
+    <div class="number">02</div>
+    <h3 data-en="Adults Classes"
+        data-ta="வயது வந்தோருக்கான வகுப்புகள்">
+        Adults Classes
+    </h3>
+    <p data-en="Learn Quran, Tajweed and Islamic studies with suitable guidance."
+       data-ta="தகுந்த வழிகாட்டுதலுடன் குர்ஆன், தஜ்வீத் மற்றும் இஸ்லாமியக் கல்வியைக் கற்கலாம்.">
+       Learn Quran, Tajweed and Islamic studies with suitable guidance.
+    </p>
+  </div>
+
+  <div class="course-card">
+    <div class="number">03</div>
+    <h3 data-en="Elders Classes"
+        data-ta="மூத்தவர்களுக்கான வகுப்புகள்">
+        Elders Classes
+    </h3>
+    <p data-en="Special learning opportunities for elders to improve Quran recitation and Islamic knowledge."
+       data-ta="குர்ஆன் ஓதுதல் மற்றும் இஸ்லாமிய அறிவை மேம்படுத்த மூத்தவர்களுக்கான சிறப்பு வகுப்புகள்.">
+       Special learning opportunities for elders to improve Quran recitation and Islamic knowledge.
+    </p>
+  </div>
+
+</div>
+</section>
+
+<a href="#available-classes"
+   data-en="Age Groups"
+   data-ta="வயது பிரிவுகள்">
+   Age Groups
+</a>
+
+<!-- COURSE DETAILS POPUP -->
+
+<div id="coursePopup" class="popup">
+  <div class="popup-content">
+
+    <button class="close-btn" onclick="closeCourse()">✕</button>
+
+    <h2 id="courseTitle"></h2>
+
+    <p id="courseDescription"></p>
+
+    <h3 id="courseDuration"></h3>
+
+    <p id="courseAudience"></p>
+
+    <p id="courseMode"></p>
+
+    <!-- CONTACT -->
+
+<section class="contact" id="contact">
+
+  <h2 class="section-title"
+      data-en="Contact Our Academy"
+      data-ta="எங்கள் அகாடமியைத் தொடர்புகொள்ளுங்கள்">
+      Contact Our Academy
+  </h2>
+
+  <p>📍 Anna Nagar, trichy</p>
+
+  <p data-en="For course information and admission enquiries, contact Learning of Quran Academy."
+     data-ta="பாடப்பிரிவு விவரங்கள் மற்றும் சேர்க்கை தொடர்பான தகவல்களுக்கு எங்களைத் தொடர்புகொள்ளுங்கள்.">
+     For course information and admission enquiries, contact Learning of Quran Academy.
+  </p>
+
+</section>
+
+
+<!-- CONTACT SECTION -->
+<section id="contact" class="contact-section">
+    <h2>Contact Us</h2>
+    <p>Learning of Quran Academy</p>
+
+    <div class="contact-details">
+        <p>📞 <strong>Phone:</strong> 9894461236,8870037911</p>
+        <p>📧 <strong>Email:</strong> learningofquranacademy98@gmail.com</p>
+        <p>📍 <strong>Address:</strong>Anna nagar ,trichy</p>
+        <p>🌐 <strong>Classes:</strong> Online & Offline</p>
+    </div>
+
+    <p class="contact-footer">
+        © 2026 Learning of Quran Academy. All Rights Reserved.
+    </p>
+</section>
+</body>
+</html>
+
+  </div>
+</div>
